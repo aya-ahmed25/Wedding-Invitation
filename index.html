@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sara &amp; Ali — Wedding Invitation</title>
+<meta name="description" content="You are warmly invited to celebrate the wedding of Sara and Ali. Find the date, venue, and details here.">
+<meta name="theme-color" content="#faf6ee">
+<meta property="og:title" content="Sara & Ali — Wedding Invitation">
+<meta property="og:description" content="Join us for our wedding celebration.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Great+Vibes&family=Jost:wght@300;400;500&family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@700&family=Playfair+Display:ital,wght@1,600;1,700&family=Tajawal:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="locked">
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="sprig" viewBox="0 0 160 40">
+    <path d="M4 22 C45 6 105 38 156 18" fill="none" stroke="currentColor" stroke-width="1"/>
+    <g fill="currentColor" opacity=".85">
+      <ellipse cx="30" cy="12" rx="9" ry="3.5" transform="rotate(-35 30 12)"/>
+      <ellipse cx="52" cy="27" rx="9" ry="3.5" transform="rotate(30 52 27)"/>
+      <ellipse cx="80" cy="25" rx="9" ry="3.5" transform="rotate(-30 80 25)"/>
+      <ellipse cx="106" cy="30" rx="9" ry="3.5" transform="rotate(30 106 30)"/>
+      <ellipse cx="132" cy="15" rx="9" ry="3.5" transform="rotate(-35 132 15)"/>
+      <circle cx="80" cy="20" r="4" opacity=".5"/>
+    </g>
+  </symbol>
+</svg>
+
+<!-- 1. OPENING SCREEN (envelope photo cut into 4 flaps) -->
+<div class="intro" id="intro">
+  <div class="stage">
+    <div class="pn pn--t"></div><div class="pn pn--l"></div><div class="pn pn--r"></div><div class="pn pn--b"></div>
+    <button class="pendant" id="openBtn" type="button" aria-label="Open invitation"><img src="assets/pendant.png" alt="" draggable="false"></button>
+    <p class="intro__hint"><span lang="ar">انقر للفتح</span><small>Tap to open</small></p>
+  </div>
+</div>
+
+<button class="music" id="musicBtn" type="button" aria-label="Play music" hidden>
+  <svg viewBox="0 0 24 24" class="i-play"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+  <svg viewBox="0 0 24 24" class="i-pause"><path d="M7 5h4v14H7zM13 5h4v14h-4z" fill="currentColor"/></svg>
+</button>
+
+<main>
+<!-- 2. HERO -->
+<section class="hero" id="home">
+  <img class="hero__bg" id="heroImg" alt="" fetchpriority="high">
+  <div class="hero__content">
+    <p class="hero__sub">Together with their families</p>
+    <h2 class="script hero__names" data-bind="names"></h2>
+    <svg class="floral floral--light"><use href="#sprig"/></svg>
+    <p class="hero__tag">invite you to celebrate their wedding</p>
+    <p class="hero__date" data-bind="dateLong"></p>
+  </div>
+</section>
+
+<!-- 3. OUR STORY -->
+<section class="section" id="story">
+  <div class="wrap narrow reveal">
+    <svg class="floral"><use href="#sprig"/></svg>
+    <h2 class="script title">Our Story</h2>
+    <p class="lead" data-bind="story"></p>
+    <p class="quote" data-bind="message"></p>
+  </div>
+</section>
+
+<!-- 4. DETAILS -->
+<section class="section section--tint" id="details">
+  <div class="wrap reveal">
+    <h2 class="script title">The Celebration</h2>
+    <div class="cards">
+      <article class="card"><h3>Date</h3><p data-bind="dateLong"></p></article>
+      <article class="card"><h3>Day</h3><p data-bind="weekday"></p></article>
+      <article class="card"><h3>Time</h3><p data-bind="time"></p></article>
+      <article class="card"><h3>Venue</h3><p data-bind="venue"></p></article>
+    </div>
+  </div>
+</section>
+
+
+<section class="section" id="countdown">
+  <div class="wrap narrow reveal">
+    <h2 class="script title">Counting Down</h2>
+    <div class="count" id="count" aria-live="off">
+      <div><b id="cd-d">0</b><span>Days</span></div>
+      <div><b id="cd-h">0</b><span>Hours</span></div>
+      <div><b id="cd-m">0</b><span>Minutes</span></div>
+      <div><b id="cd-s">0</b><span>Seconds</span></div>
+    </div>
+    <p class="lead" id="cd-note"></p>
+  </div>
+</section>
+
+<!-- ORDER OF THE DAY -->
+<section class="section section--tint" id="schedule">
+  <div class="wrap narrow reveal">
+    <h2 class="script title">Hall Entrance</h2>
+    <ol class="timeline" id="timeline"></ol>
+  </div>
+</section>
+
+<!-- 6. VENUE -->
+<section class="section" id="venue">
+  <div class="wrap reveal">
+    <h2 class="script title">Venue</h2>
+    <p class="venue-name" data-bind="venue"></p>
+    <p class="lead" data-bind="address"></p>
+    <a class="venue-card" id="venueCard" target="_blank" rel="noopener" aria-label="Open the venue in Google Maps">
+      <span class="venue-card__img"></span><span class="venue-card__shade"></span>
+      <span class="venue-card__body">
+        <svg class="pin" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>
+        <span class="venue-card__en" data-bind="venueEn"></span>
+        <span class="venue-card__cta">Open in Google Maps</span>
+      </span>
+    </a>
+  </div>
+</section>
+
+<!-- 7. GALLERY -->
+<section class="section section--tint" id="gallery">
+  <div class="wrap reveal">
+    <h2 class="script title">Moments</h2>
+    <div class="gallery" id="galleryGrid"></div>
+  </div>
+</section>
+
+
+<!-- LETTER FROM THE COUPLE -->
+<section class="section" id="note">
+  <div class="wrap narrow reveal">
+    <article class="letter" lang="ar" dir="rtl">
+      <p class="letter__body" data-bind="coupleNote"></p>
+      <p class="script letter__sign" dir="ltr" data-bind="coupleSign"></p>
+      <span class="letter__seal" aria-hidden="true">&amp;</span>
+    </article>
+  </div>
+</section>
+</main>
+
+<!-- 10. FOOTER -->
+<footer class="footer">
+  <svg class="floral floral--light"><use href="#sprig"/></svg>
+  <p class="lead" data-bind="closing"></p>
+  <p class="script footer__names" data-bind="names"></p>
+  <p data-bind="dateLong"></p>
+  <p class="credit">Created by <a href="https://wa.me/201066893498" target="_blank" rel="noopener">Aya Ahmed</a></p>
+</footer>
+
+<div class="lightbox" id="lightbox" hidden>
+  <button class="lb-btn lb-close" id="lbClose" aria-label="Close">&times;</button>
+  <button class="lb-btn lb-prev" id="lbPrev" aria-label="Previous">&#8249;</button>
+  <img id="lbImg" alt="">
+  <button class="lb-btn lb-next" id="lbNext" aria-label="Next">&#8250;</button>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
